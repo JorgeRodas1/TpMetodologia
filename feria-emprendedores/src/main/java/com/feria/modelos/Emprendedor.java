@@ -3,79 +3,81 @@ package com.feria.modelos;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class Emprendedor {
+   public String nombre;
+   public String id;
+   public String telefono;
+   public String email;
+   public String categoria;
+   public List<Producto> productos;
 
-    public String n;      // nombre
-    public String id;     // identificador
-    public String t;      // teléfono
-    public String m;      // email
-    public String cat;    // categoria: comida, artesania, tecnologia, ropa
+   public Emprendedor(String nombre, String id, String telefono, String email, String categoria) {
+      this.nombre = nombre;
+      this.id = id;
+      this.telefono = telefono;
+      this.email = email;
+      this.categoria = categoria;
+      this.productos = new ArrayList<>();
+   }
 
+   public String mostrarInfoYValidar() {
+      String info = "Emprendedor: " + this.nombre + "\n";
+      info = info + "ID: " + this.id + "\n";
+      info = info + "Contacto: " + this.telefono + " | " + this.email + "\n";
+      info = info + "Categoría: " + this.categoria + "\n";
+      if (this.nombre == null || this.nombre.length() < 2) {
+         info = info + "⚠️ NOMBRE DEMASIADO CORTO\n";
+      }
 
-    public List<Producto> prods;
+      if (this.email == null || !this.email.contains("@")) {
+         info = info + "⚠️ EMAIL INVÁLIDO\n";
+      }
 
-    public Emprendedor(String nom, String id, String tel, String mail, String categoria) {
-        this.n = nom;
-        this.id = id;
-        this.t = tel;
-        this.m = mail;
-        this.cat = categoria;
-        this.prods = new ArrayList<>();
-    }
+      if (this.categoria == null || !this.categoria.equals("comida") && !this.categoria.equals("artesania") && !this.categoria.equals("tecnologia") && !this.categoria.equals("ropa")) {
+         info = info + "⚠️ CATEGORÍA DESCONOCIDA\n";
+      }
 
+      info = info + "Productos:\n";
 
-    public String mostrarInfoYValidar() {
-        String info = "Emprendedor: " + n + "\n";
-        info += "ID: " + id + "\n";
-        info += "Contacto: " + t + " | " + m + "\n";
-        info += "Categoría: " + cat + "\n";
+      for (Producto p : this.productos) {
+         info = info + "  - " + p.nombre + " ($" + p.precio + ")\n";
+      }
 
-        // VALIDACIONES
-        if (n == null || n.length() < 2) {
-            info += "⚠️ NOMBRE DEMASIADO CORTO\n";
-        }
-        if (m == null || !m.contains("@")) {
-            info += "⚠️ EMAIL INVÁLIDO\n";
-        }
-        if (cat == null || (!cat.equals("comida") && !cat.equals("artesania") && 
-                           !cat.equals("tecnologia") && !cat.equals("ropa"))) {
-            info += "⚠️ CATEGORÍA DESCONOCIDA\n";
-        }
+      return info;
+   }
 
-        info += "Productos:\n";
-        for (Producto p : prods) {
-            info += "  - " + p.nombre + " ($" + p.precio + ")\n";
-        }
+   public boolean validarCompleto() {
+      boolean valido = true;
+      if (this.nombre == null || this.nombre.length() < 2) {
+         valido = false;
+      }
 
-        return info;
-    }
+      if (this.email == null || !this.email.contains("@")) {
+         valido = false;
+      }
 
+      if (this.categoria == null || !this.categoria.equals("comida") && !this.categoria.equals("artesania") && !this.categoria.equals("tecnologia") && !this.categoria.equals("ropa")) {
+         valido = false;
+      }
 
-    public boolean validarCompleto() {
-        boolean valido = true;
-        if (n == null || n.length() < 2) valido = false;
-        if (m == null || !m.contains("@")) valido = false;
-        if (cat == null || (!cat.equals("comida") && !cat.equals("artesania") && 
-                           !cat.equals("tecnologia") && !cat.equals("ropa"))) valido = false;
-        return valido;
-    }
+      return valido;
+   }
 
+   public String getNombre() {
+      return this.nombre;
+   }
 
-    public String getNombre() {
-        return n;
-    }
+   public void agregarProducto(Producto p) {
+      this.productos.add(p);
+   }
 
-    public void agregarProducto(Producto p) {
-        prods.add(p);
-    }
+   public int calcularValorTotalStock() {
+      int total = 0;
 
+      for (Producto p : this.productos) {
+         total = (int) ((double) total + p.precio * (double) p.stock);
+      }
 
-    public int calcularValorTotalStock() {
-        int total = 0;
-        for (Producto p : prods) {
-            total += p.precio * p.stock;
-        }
-        return total;
-    }
+      return total;
+   }
 }
