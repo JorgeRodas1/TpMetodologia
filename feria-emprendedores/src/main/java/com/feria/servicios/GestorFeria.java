@@ -3,6 +3,7 @@ package com.feria.servicios;
 import com.feria.modelos.Emprendedor;
 import com.feria.modelos.Producto;
 import com.feria.modelos.Venta;
+import com.feria.utils.Validadores; // Reutiliza validaciones centralizadas
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,23 +17,27 @@ public class GestorFeria {
 
    public void registrarEmprendedorConProductos(String nombre, String id, String telefono, String email, String categoria, List<String> nombresProductos, List<Double> precios, List<Integer> stocks) {
       Emprendedor e = new Emprendedor(nombre, id, telefono, email, categoria);
-      if (nombre != null && nombre.length() >= 2) {
-         if (email != null && email.contains("@")) {
-            for (int i = 0; i < nombresProductos.size(); ++i) {
-               Producto p = new Producto(nombresProductos.get(i), precios.get(i), stocks.get(i), categoria, id);
-               e.agregarProducto(p);
-               this.productos.add(p);
-            }
-
-            this.emprendedores.add(e);
-            System.out.println("Emprendedor registrado con " + nombresProductos.size() + " productos");
-         } else {
-            System.out.println("Error: email inválido");
-         }
-      } else {
-         System.out.println("Error: nombre inválido");
+     // Usa Validadores + salida temprana para bajar el anidamiento
+      if (!Validadores.nombreValido(nombre)) {
+          System.out.println("Error: nombre inválido");
+         return;
       }
-   }
+
+      if (!Validadores.emailValido(email)) {
+         System.out.println("Error: email inválido");
+         return;
+       }
+
+      for (int i = 0; i < nombresProductos.size(); ++i) {
+         Producto p = new Producto(nombresProductos.get(i), precios.get(i), stocks.get(i), categoria, id);
+         e.agregarProducto(p);
+         this.productos.add(p);
+      }
+
+      this.emprendedores.add(e);
+      System.out.println("Emprendedor registrado con " + nombresProductos.size() + " productos");
+    }
+   
 
    public void registrarVenta(String idVenta, String empId, String prodNombre, int cantidad, double precio, String fecha) {
       Producto productoEncontrado = null;

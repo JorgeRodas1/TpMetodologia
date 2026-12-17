@@ -1,5 +1,5 @@
 package com.feria.modelos;
-
+import com.feria.utils.Validadores; // Reutiliza las reglas centralizadas
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,20 +20,33 @@ public class Emprendedor {
       this.productos = new ArrayList<>();
    }
 
+   // Helpers privados para evitar repetir las mismas condiciones en dos métodos
+   private boolean tieneNombreValido() {
+      return Validadores.nombreValido(this.nombre);
+   }
+
+   private boolean tieneEmailValido() {
+      return this.email != null && this.email.contains("@");
+   }
+
+   private boolean tieneCategoriaValida() {
+      return Validadores.categoriaPermitida(this.categoria);
+   }
+
    public String mostrarInfoYValidar() {
       String info = "Emprendedor: " + this.nombre + "\n";
       info = info + "ID: " + this.id + "\n";
       info = info + "Contacto: " + this.telefono + " | " + this.email + "\n";
       info = info + "Categoría: " + this.categoria + "\n";
-      if (this.nombre == null || this.nombre.length() < 2) {
+      if (!tieneNombreValido()) { // Usa helper
          info = info + "⚠️ NOMBRE DEMASIADO CORTO\n";
       }
 
-      if (this.email == null || !this.email.contains("@")) {
+      if (!tieneEmailValido()) { // Usa helper
          info = info + "⚠️ EMAIL INVÁLIDO\n";
       }
 
-      if (this.categoria == null || !this.categoria.equals("comida") && !this.categoria.equals("artesania") && !this.categoria.equals("tecnologia") && !this.categoria.equals("ropa")) {
+     if (!tieneCategoriaValida()) { // Elimina cadena de .equals() repetida
          info = info + "⚠️ CATEGORÍA DESCONOCIDA\n";
       }
 
@@ -47,20 +60,8 @@ public class Emprendedor {
    }
 
    public boolean validarCompleto() {
-      boolean valido = true;
-      if (this.nombre == null || this.nombre.length() < 2) {
-         valido = false;
-      }
-
-      if (this.email == null || !this.email.contains("@")) {
-         valido = false;
-      }
-
-      if (this.categoria == null || !this.categoria.equals("comida") && !this.categoria.equals("artesania") && !this.categoria.equals("tecnologia") && !this.categoria.equals("ropa")) {
-         valido = false;
-      }
-
-      return valido;
+     // Reutiliza los mismos helpers sin duplicar lógica
+      return tieneNombreValido() && tieneEmailValido() && tieneCategoriaValida();
    }
 
    public String getNombre() {

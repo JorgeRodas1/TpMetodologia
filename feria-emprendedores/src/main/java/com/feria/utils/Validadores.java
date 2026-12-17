@@ -3,7 +3,19 @@ package com.feria.utils;
 import com.feria.modelos.Emprendedor;
 
 public class Validadores {
+   // Constantes centralizadas para evitar números y textos mágicos repetidos
+   private static final int LONGITUD_MINIMA_NOMBRE = 2;
+   private static final int LONGITUD_MINIMA_EMAIL = 5;
+  private static final int LONGITUD_MINIMA_TELEFONO = 8;
+  private static final String[] CATEGORIAS_PERMITIDAS = {
+      "comida", "artesania", "tecnologia", "ropa"
+   };
    public Validadores() {
+   }
+
+   // Nuevo método para reutilizar la validación de nombre en todo el sistema
+   public static boolean nombreValido(String nombre) {
+      return nombre != null && nombre.length() >= LONGITUD_MINIMA_NOMBRE;
    }
 
    public static boolean emailValido(String email) {
@@ -12,7 +24,7 @@ public class Validadores {
       } else if (!email.contains("@")) {
          return false;
       } else {
-         return email.length() >= 5;
+         return email.length() >= LONGITUD_MINIMA_EMAIL; // Usa constante en vez de 5
       }
    }
 
@@ -35,22 +47,20 @@ public class Validadores {
    public static boolean validarEmprendedorCompleto(Emprendedor emprendedor) {
       if (emprendedor == null) {
          return false;
-      } else if (!emailValido(emprendedor.email)) {
-         return false;
-      } else if (!telefonoValido(emprendedor.telefono)) {
-         return false;
-      } else if (emprendedor.nombre != null && emprendedor.nombre.length() >= 2) {
-         return emprendedor.categoria != null;
-      } else {
-         return false;
       }
+      // Delega cada regla a su validador específico (SRP)
+      return nombreValido(emprendedor.nombre)
+         && emailValido(emprendedor.email)
+         && telefonoValido(emprendedor.telefono)
+         && categoriaPermitida(emprendedor.categoria);
    }
 
    public static boolean categoriaPermitida(String categoria) {
-      String[] permitidas = new String[]{"comida", "artesania", "tecnologia", "ropa"};
-
-      for (String c : permitidas) {
-         if (c.equals(categoria)) {
+      if (categoria == null) { // Evita NullPointerException si llega null
+         return false;
+      }
+      for (String permitida : CATEGORIAS_PERMITIDAS) {
+         if (permitida.equals(categoria)) {
             return true;
          }
       }
