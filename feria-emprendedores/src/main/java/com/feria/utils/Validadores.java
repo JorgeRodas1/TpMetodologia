@@ -32,7 +32,7 @@ public class Validadores {
       if (telefono == null) {
          return false;
       } else {
-         return telefono.length() >= 8;
+         return telefono.length() >= LONGITUD_MINIMA_TELEFONO; // Usa constante en vez de 8
       }
    }
 

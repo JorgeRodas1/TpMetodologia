@@ -90,4 +90,15 @@ public class GestorFeria {
 
       System.out.println("Total recaudado: $" + totalRecaudado);
    }
+
+     // Cuenta los productos agotados (stock <= 0) para dar visibilidad rápida del inventario
+   public int contarProductosSinStock() {
+      int contador = 0;
+      for (Producto p : this.productos) {
+         if (p != null && p.stock <= 0) {
+            contador++;
+         }
+      }
+      return contador;
+   }
 }
