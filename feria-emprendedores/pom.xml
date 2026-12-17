@@ -15,7 +15,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    +    <!-- Dependencias de testing unitario y mocks (solo para src/test) -->
+       <!-- Dependencias de testing unitario y mocks (solo para src/test) -->
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
