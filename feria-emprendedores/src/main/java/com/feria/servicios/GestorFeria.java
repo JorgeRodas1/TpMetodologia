@@ -93,9 +93,13 @@ public class GestorFeria {
 
      // Cuenta los productos agotados (stock <= 0) para dar visibilidad rápida del inventario
    public int contarProductosSinStock() {
+      if (this.productos == null || this.productos.isEmpty()) {
+         return 0;
+      }
       int contador = 0;
       for (Producto p : this.productos) {
-         if (p != null && p.stock <= 0) {
+                 // Un producto está sin stock si no tiene disponibilidad para al menos 1 unidad
+         if (p != null && !p.tieneStockSuficiente(1)) {
             contador++;
          }
       }
