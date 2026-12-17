@@ -2,8 +2,8 @@ package com.feria.modelos;
 
 
 public class Producto {
-
-
+    // Umbral centralizado para evitar repetir el número mágico 5
+    private static final int UMBRAL_STOCK_BAJO = 5;
     public String nombre;
     public double precio;
     public int stock;
@@ -30,14 +30,12 @@ public class Producto {
 
 
     public boolean hayStockBajo() {
-        if (stock < 5) {
-            return true;
-        }
-        return false;
+        return stock < UMBRAL_STOCK_BAJO;
     }
 
 
-    public boolean isStockBajo() {
-        return stock < 5;
+    //Helper explícito para consultar disponibilidad de stock sin repetir comparaciones
+    public boolean tieneStockSuficiente(int cantidad) {
+      return this.stock >= cantidad;
     }
 }

@@ -1,7 +1,7 @@
 package com.feria.servicios;
 
 import com.feria.modelos.Emprendedor;
-import com.feria.modelos.Producto;
+
 import com.feria.modelos.Venta;
 
 public class Reportes {
@@ -48,23 +48,16 @@ public class Reportes {
       System.out.println("Total emprendedores: " + gestor.emprendedores.size());
       System.out.println("Total productos: " + gestor.productos.size());
       System.out.println("Total ventas: " + gestor.ventas.size());
-      double totalVentas = 0.0;
-
-      for (Venta v : gestor.ventas) {
-         totalVentas += v.calcularTotalConDescuento();
-      }
+      
+      // Reutiliza calcularVentasTotales en vez de duplicar el cálculo
+      double totalVentas = calcularVentasTotales(gestor);
 
       System.out.println("Total facturado: $" + totalVentas);
-      int emprendedoresStockBajo = 0;
+      
+      // Reutiliza el método ya existente en GestorFeria en vez de duplicar el bucle
+      int emprendedoresStockBajo = gestor.getEmprendedoresConStockBajo().size();
 
-      for (Emprendedor e : gestor.emprendedores) {
-         for (Producto p : e.productos) {
-            if (p.stock < 5) {
-               ++emprendedoresStockBajo;
-               break;
-            }
-         }
-      }
+     
 
       System.out.println("Emprendedores con stock bajo: " + emprendedoresStockBajo);
       System.out.println("=======================================");
