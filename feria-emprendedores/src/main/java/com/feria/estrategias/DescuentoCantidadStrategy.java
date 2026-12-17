@@ -10,6 +10,9 @@ public class DescuentoCantidadStrategy implements EstrategiaDescuento {
    private static final int CANTIDAD_MINIMA = 10;
    private static final double FACTOR_DESCUENTO = 0.90; // 10% de descuento
 
+   public DescuentoCantidadStrategy() {
+   }
+
    @Override
    public double calcularTotal(Venta venta, double subtotal) {
       // Solo aplica el descuento si existe la venta y la cantidad supera el umbral
